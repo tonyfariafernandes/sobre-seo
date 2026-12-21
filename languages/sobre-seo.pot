@@ -1,0 +1,818 @@
+# Copyright (C) 2026 Tony Faria-Fernandes
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sobre SEO 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/tonyfariafernandes/sobre-seo/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T16:10:45+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sobre-seo\n"
+
+#. Plugin Name of the plugin
+#: sobre-seo.php
+#: src/Admin/MetaBox.php:32
+#: src/Admin/SettingsPage.php:34
+#: src/Admin/SettingsPage.php:120
+#: src/Admin/UserProfile.php:24
+msgid "Sobre SEO"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: sobre-seo.php
+msgid "https://github.com/tonyfariafernandes/sobre-seo"
+msgstr ""
+
+#. Description of the plugin
+#: sobre-seo.php
+msgid "Lightweight SEO, nothing more: title, description and robots per content, sharing tags, home page, basic structured data, archives and search out of the index, virtual robots.txt, head clean-up and IndexNow."
+msgstr ""
+
+#. Author of the plugin
+#: sobre-seo.php
+msgid "Tony Faria-Fernandes"
+msgstr ""
+
+#. Author URI of the plugin
+#: sobre-seo.php
+msgid "https://adoptunsite.fr/"
+msgstr ""
+
+#: src/Admin/Columns.php:22
+msgid "SEO"
+msgstr ""
+
+#: src/Admin/Columns.php:33
+msgid "Title"
+msgstr ""
+
+#: src/Admin/Columns.php:33
+msgid "Description"
+msgstr ""
+
+#. translators: %s: "Title" or "Description"
+#: src/Admin/Columns.php:37
+#, php-format
+msgid "%s: default"
+msgstr ""
+
+#. translators: 1: "Title" or "Description", 2: number of characters
+#: src/Admin/Columns.php:39
+#, php-format
+msgid "%1$s: %2$d chars"
+msgstr ""
+
+#: src/Admin/Columns.php:42
+msgid "noindex"
+msgstr ""
+
+#: src/Admin/Import.php:194
+msgid "Import from another SEO plugin"
+msgstr ""
+
+#. translators: 1: number of contents, 2: number of fields
+#: src/Admin/Import.php:199
+#, php-format
+msgid "%1$d contents updated, %2$d fields imported."
+msgstr ""
+
+#. translators: %d: number of fields
+#: src/Admin/Import.php:203
+#, php-format
+msgid "%d titles or descriptions skipped: they use a variable that cannot be replaced, the default applies."
+msgstr ""
+
+#: src/Admin/Import.php:207
+msgid "Some contents are left: click \"Continue the import\"."
+msgstr ""
+
+#: src/Admin/Import.php:212
+msgid "Takes the SEO title, meta description, noindex, nofollow and structured data type of each content. The data of the other plugin is only read, never changed, and fields already set in Sobre SEO are kept. The general settings are not imported: set them in these tabs."
+msgstr ""
+
+#: src/Admin/Import.php:214
+msgid "No data from Yoast SEO or Rank Math in the database: nothing to import. If one of them is used on this site, the button will appear here, even once it is deactivated."
+msgstr ""
+
+#: src/Admin/Import.php:231
+msgid "Continue the import"
+msgstr ""
+
+#. translators: 1: plugin name, 2: number of contents
+#: src/Admin/Import.php:233
+#, php-format
+msgid "Import from %1$s (%2$d content)"
+msgid_plural "Import from %1$s (%2$d contents)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Import.php:244
+#: src/Admin/Import.php:249
+#: src/Admin/SettingsPage.php:526
+#: src/Admin/Transfer.php:25
+#: src/Admin/Transfer.php:70
+msgid "You are not allowed to do this."
+msgstr ""
+
+#. translators: 1: minimum length, 2: maximum length
+#: src/Admin/MetaBox.php:40
+#, php-format
+msgid "Empty: the default is used. Ideal: %1$d to %2$d characters."
+msgstr ""
+
+#. translators: 1: current length, 2: minimum length, 3: maximum length
+#: src/Admin/MetaBox.php:44
+#, php-format
+msgid "%1$d character (ideal: %2$d to %3$d)."
+msgid_plural "%1$d characters (ideal: %2$d to %3$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/MetaBox.php:53
+msgid "SEO title"
+msgstr ""
+
+#: src/Admin/MetaBox.php:58
+msgid "Meta description"
+msgstr ""
+
+#: src/Admin/MetaBox.php:60
+msgid "Empty: the excerpt, or the beginning of the content."
+msgstr ""
+
+#: src/Admin/MetaBox.php:68
+#: src/Admin/SettingsPage.php:103
+#: src/Admin/SettingsPage.php:265
+msgid "Structured data"
+msgstr ""
+
+#. translators: %s: type set for the post type
+#: src/Admin/MetaBox.php:70
+#, php-format
+msgid "Default: %s"
+msgstr ""
+
+#: src/Admin/MetaBox.php:79
+msgid "Structured data is disabled in the settings."
+msgstr ""
+
+#: src/Admin/MetaBox.php:83
+msgid "Hide from search engines (noindex)"
+msgstr ""
+
+#: src/Admin/MetaBox.php:84
+msgid "Do not follow its links (nofollow)"
+msgstr ""
+
+#: src/Admin/Recommendations.php:26
+msgid "Search engines allowed"
+msgstr ""
+
+#: src/Admin/Recommendations.php:28
+msgid "\"Discourage search engines\" must stay unchecked once the site is online."
+msgstr ""
+
+#: src/Admin/Recommendations.php:32
+msgid "Secure address (HTTPS)"
+msgstr ""
+
+#: src/Admin/Recommendations.php:34
+msgid "Browsers mark sites without HTTPS as not secure, and Google prefers secure pages."
+msgstr ""
+
+#: src/Admin/Recommendations.php:38
+msgid "Readable permalinks"
+msgstr ""
+
+#: src/Admin/Recommendations.php:40
+msgid "Addresses made of words (/my-page/) rather than numbers (?p=123): choose \"Post name\"."
+msgstr ""
+
+#: src/Admin/Recommendations.php:44
+msgid "Site icon (favicon)"
+msgstr ""
+
+#: src/Admin/Recommendations.php:46
+msgid "Shown in browser tabs and next to the site in Google results on mobile."
+msgstr ""
+
+#: src/Admin/Recommendations.php:50
+msgid "Tagline"
+msgstr ""
+
+#: src/Admin/Recommendations.php:52
+msgid "A short sentence saying what you do: used when a page has no description of its own."
+msgstr ""
+
+#: src/Admin/Recommendations.php:56
+msgid "Pings and trackbacks off"
+msgstr ""
+
+#: src/Admin/Recommendations.php:58
+msgid "They are mostly used to send spam. Uncheck the first two boxes of the Discussion settings."
+msgstr ""
+
+#: src/Admin/Recommendations.php:62
+msgid "Comments"
+msgstr ""
+
+#: src/Admin/Recommendations.php:64
+msgid "Turn them off if you do not need them: fewer spam and fewer empty comment areas."
+msgstr ""
+
+#: src/Admin/Recommendations.php:68
+msgid "Default category renamed"
+msgstr ""
+
+#: src/Admin/Recommendations.php:70
+msgid "\"Uncategorized\" appears in addresses and breadcrumb trails: give it a real name."
+msgstr ""
+
+#: src/Admin/Recommendations.php:74
+msgid "Example contents deleted"
+msgstr ""
+
+#: src/Admin/Recommendations.php:76
+msgid "The \"Hello world!\" post and the sample page created with WordPress."
+msgstr ""
+
+#: src/Admin/Recommendations.php:80
+#: src/Admin/SettingsPage.php:215
+#: src/Admin/Transfer.php:89
+msgid "Default sharing image"
+msgstr ""
+
+#: src/Admin/Recommendations.php:82
+msgid "Shown on social networks for the contents without a featured image."
+msgstr ""
+
+#: src/Admin/Recommendations.php:86
+msgid "Google Search Console and Bing"
+msgstr ""
+
+#: src/Admin/Recommendations.php:88
+msgid "Add the site to both tools to see its searches and errors, and send them the sitemap."
+msgstr ""
+
+#: src/Admin/Recommendations.php:92
+msgid "Alternative text of images"
+msgstr ""
+
+#: src/Admin/Recommendations.php:94
+msgid "Describe each meaningful image in a few words: for visually impaired visitors and for image search."
+msgstr ""
+
+#: src/Admin/Recommendations.php:109
+msgid "Done"
+msgstr ""
+
+#: src/Admin/Recommendations.php:109
+msgid "To do"
+msgstr ""
+
+#: src/Admin/Recommendations.php:109
+msgid "Advice"
+msgstr ""
+
+#: src/Admin/Recommendations.php:112
+msgid "Recommendations"
+msgstr ""
+
+#. translators: 1: number of points done, 2: number of points checked
+#: src/Admin/Recommendations.php:117
+#, php-format
+msgid "%1$d of %2$d points done."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:42
+msgid "Settings"
+msgstr ""
+
+#. translators: %s: name of the other SEO plugin
+#: src/Admin/SettingsPage.php:57
+#, php-format
+msgid "%s is active: Sobre SEO writes no title, description, robots, sharing tags, structured data or robots.txt, to avoid duplicates. Only the clean-up, the attachment redirect and IndexNow keep working."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:73
+msgid "Search engines are asked not to index this site."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:74
+msgid "Every page has a noindex tag and robots.txt blocks everything: the site cannot appear in search results."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:76
+msgid "Change it in Settings > Reading"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:90
+msgid "A key page is hidden from search engines."
+msgstr ""
+
+#. translators: %s: page title
+#: src/Admin/SettingsPage.php:92
+#, php-format
+msgid "\"%s\" is set to noindex in its Sobre SEO box."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:94
+msgid "Edit the page"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:102
+msgid "Content"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:104
+msgid "Indexing"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:105
+msgid "Clean-up"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:106
+msgid "robots.txt"
+msgstr ""
+
+#. translators: %s: link to the author's site
+#: src/Admin/SettingsPage.php:124
+#, php-format
+msgid "Lightweight SEO, nothing more, by %s."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:128
+msgid "A new IndexNow key has been created."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:130
+msgid "Settings sections"
+msgstr ""
+
+#. translators: %s: example address on this site
+#: src/Admin/SettingsPage.php:182
+#: src/Admin/SettingsPage.php:415
+#, php-format
+msgid "Example: %s"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:204
+msgid "SEO box on"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:207
+#: src/Admin/SettingsPage.php:441
+msgid "None checked: every public post type."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:211
+msgid "Page title"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:212
+msgid "Add the site name after the title"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:212
+msgid "Not added to a custom SEO title, which is used as written."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:218
+msgid "Shown on social networks when a content has no featured image. Paste the URL of an image from the media library (ideally 1200 × 630 pixels)."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:222
+msgid "Site verification"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:224
+msgid "To prove to Google, Bing... that the site is yours, so that you can follow it in their tools. Only needed if the site is not already verified through its domain name (DNS)."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:226
+msgid "Google Search Console: add a property of the \"URL prefix\" type, then choose the \"HTML tag\" method."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:227
+msgid "Bing Webmaster Tools: add the site, then choose the \"HTML Meta Tag\" method."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:228
+msgid "Copy the tag given, which starts with <meta, paste it below (one per line), save, then click \"Verify\" in the tool."
+msgstr ""
+
+#. translators: %s: names of the tools
+#: src/Admin/SettingsPage.php:240
+#, php-format
+msgid "Recognized tags: %s. Nothing else is added to the site: the plugin only keeps the code of these tags and writes them again itself, on the home page."
+msgstr ""
+
+#. translators: %s: names of the tools
+#: src/Admin/SettingsPage.php:247
+#, php-format
+msgid "Active: %s."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:258
+msgid "Organization"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:259
+msgid "Person"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:260
+#: src/Admin/SettingsPage.php:297
+msgid "Local business"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:266
+msgid "Add structured data (JSON-LD) to the pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:266
+msgid "Helps search engines understand who publishes the site and what each page is. Not a ranking factor."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:269
+msgid "Published by"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:279
+msgid "Name"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:283
+msgid "Logo or photo"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:286
+msgid "Empty: the logo of the theme, or the site icon."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:290
+#: src/Admin/UserProfile.php:27
+msgid "Public profiles"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:293
+msgid "One address per line: social networks, directory listings, Google Business Profile..."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:299
+msgid "Used only when the site is published by a local business."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:301
+msgid "Type"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:309
+msgid "Street address"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:313
+msgid "Postal code"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:317
+msgid "City"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:321
+msgid "Country code"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:325
+msgid "Phone"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:329
+msgid "Opening hours"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:331
+msgid "One line per period: Mo-Fr 09:00-12:00, 14:00-18:00 then Sa 09:00-12:00 (Mo Tu We Th Fr Sa Su). Lines in another format are ignored."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:334
+msgid "Geographic coordinates"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:335
+msgid "Latitude"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:336
+msgid "Longitude"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:337
+msgid "Latitude and longitude: in Google Maps, right-click on the place and click the numbers to copy them."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:340
+msgid "Area served"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:342
+msgid "Towns, department or region where you work, separated by commas. Only places you really serve."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:347
+msgid "Type of each content"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:368
+msgid "Added when relevant"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:371
+msgid "Breadcrumb trail (BreadcrumbList)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:371
+msgid "Home, parent pages or category, then the page. Turn it on only if your theme shows a breadcrumb trail: Google asks not to mark up what visitors cannot see."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:372
+msgid "FAQ (FAQPage), detected in the content"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:372
+msgid "From at least two Details blocks: the question in the summary, the answer inside. Google no longer shows FAQ results since 7 May 2026, but the markup stays valid and describes questions visible on the page."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:382
+msgid "Hide from search engines"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:384
+msgid "These pages are not indexed, but their links are still followed. They are generated by WordPress, rarely useful in search results, and often duplicate your contents."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:387
+msgid "Search results of the site"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:387
+msgid "Anyone can create such pages by typing a search: they can be used to fill search engines with spam."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:388
+msgid "Date archives"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:388
+msgid "WordPress creates a page for each year, month and day with posts: they duplicate the blog and waste the time search engines spend on the site."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:389
+msgid "Author archives"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:389
+msgid "Useful on a site with several authors; on a one-author site, they duplicate the blog."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:390
+msgid "Category archives"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:390
+msgid "Keep them indexed if your categories have their own description and are real topic pages."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:391
+msgid "Tag archives"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:391
+msgid "Tags often produce many thin pages with one or two posts."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:396
+msgid "Custom taxonomies"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:400
+msgid "No custom taxonomy on this site. Taxonomies added later by the theme or a plugin will appear here."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:402
+msgid "Taxonomies added by the theme or plugins (portfolio types, product brands...). Hide those whose archives have no real content of their own."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:425
+msgid "Attachment pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:426
+msgid "Redirect them to the content they belong to, or to the file"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:426
+msgid "WordPress can create a page for each uploaded file, with only the image on it: a thin page with no value for search engines."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:429
+msgid "IndexNow"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:431
+msgid "Send published or updated content to Bing and the other IndexNow search engines"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:431
+msgid "Not Google. Production sites only. Content set to noindex is not sent."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:433
+msgid "The IndexNow module of Sobre Utilities is enabled: it sends the URLs, so Sobre SEO does not send them twice."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:438
+msgid "IndexNow: post types"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:450
+msgid "Clean <head>"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:453
+msgid "Remove unneeded links"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:453
+msgid "Lighter pages: removes from every page lines that visitors and search engines do not need: WordPress version (useful to attackers), RSD, Windows Live Writer, shortlink, REST API and oEmbed discovery links, previous and next links."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:454
+msgid "Remove feed links"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:454
+msgid "Only if the site has no RSS readers: feeds keep working, they are just no longer announced."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:455
+msgid "Disable emoji scripts"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:455
+msgid "Emojis are then displayed by the visitor’s system."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:465
+msgid "robots.txt rules"
+msgstr ""
+
+#. translators: %s: path of the robots.txt file on the server
+#: src/Admin/SettingsPage.php:472
+#, php-format
+msgid "The file %s exists: the web server serves it before WordPress, so it takes precedence and these rules are not used. Delete it to use them."
+msgstr ""
+
+#. translators: %s: path of the robots.txt file on the server
+#: src/Admin/SettingsPage.php:479
+#, php-format
+msgid "No robots.txt file in %s: WordPress serves these rules. If a file is added there, it will take precedence."
+msgstr ""
+
+#. translators: %s: names of robots, separated by commas
+#: src/Admin/SettingsPage.php:488
+#, php-format
+msgid "These rules keep %s out of the whole site: it will not appear in their results, nor in the answers of the AI assistants that use them."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:494
+msgid "Empty: the WordPress rules. No file is written: WordPress serves these rules at /robots.txt."
+msgstr ""
+
+#. translators: %s: sitemap URL
+#: src/Admin/SettingsPage.php:497
+#, php-format
+msgid "The sitemap line is added if missing: %s"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:500
+msgid "See the current robots.txt"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:509
+msgid "IndexNow key"
+msgstr ""
+
+#. translators: %s: URL of the key file
+#: src/Admin/SettingsPage.php:513
+#, php-format
+msgid "Key file: %s"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:519
+msgid "Create a new key"
+msgstr ""
+
+#: src/Admin/Transfer.php:89
+msgid "Logo"
+msgstr ""
+
+#: src/Admin/Transfer.php:104
+msgid "The file could not be read (too large, or sending failed)."
+msgstr ""
+
+#: src/Admin/Transfer.php:105
+msgid "Choose a file or paste its content."
+msgstr ""
+
+#: src/Admin/Transfer.php:106
+msgid "This is not a Sobre SEO settings file."
+msgstr ""
+
+#: src/Admin/Transfer.php:109
+msgid "Export and import the settings"
+msgstr ""
+
+#: src/Admin/Transfer.php:112
+msgid "Settings imported. Post types and taxonomies that do not exist on this site were left out."
+msgstr ""
+
+#. translators: %s: names of settings
+#: src/Admin/Transfer.php:118
+#, php-format
+msgid "Check these settings, which point to another site: %s."
+msgstr ""
+
+#: src/Admin/Transfer.php:125
+msgid "To copy the settings of the five tabs from a staging site, or to start a new site from the settings of another one. The SEO title, description and robots of each content are not in this file: they travel with the contents. The IndexNow key is not exported either: each site has its own."
+msgstr ""
+
+#: src/Admin/Transfer.php:129
+msgid "Download the settings (.json)"
+msgstr ""
+
+#: src/Admin/Transfer.php:135
+msgid "Settings file"
+msgstr ""
+
+#: src/Admin/Transfer.php:139
+msgid "Or paste the content of the file"
+msgstr ""
+
+#: src/Admin/Transfer.php:142
+msgid "The current settings of this site are replaced. Every value goes through the same checks as the settings form, and the file is never kept on the server."
+msgstr ""
+
+#: src/Admin/Transfer.php:143
+msgid "Import the settings"
+msgstr ""
+
+#: src/Admin/UserProfile.php:30
+msgid "One address per line (LinkedIn, GitHub, personal site...). The articles you sign are linked to these profiles in the structured data, which helps search engines and AI assistants know who wrote them."
+msgstr ""
+
+#: src/Front/Schema.php:250
+msgid "Home"
+msgstr ""
+
+#: src/Settings.php:103
+msgid "None"
+msgstr ""
+
+#: src/Settings.php:104
+msgid "Web page (WebPage)"
+msgstr ""
+
+#: src/Settings.php:105
+msgid "About page (AboutPage)"
+msgstr ""
+
+#: src/Settings.php:106
+msgid "Author page (ProfilePage)"
+msgstr ""
+
+#: src/Settings.php:107
+msgid "Contact page (ContactPage)"
+msgstr ""
+
+#: src/Settings.php:108
+msgid "List of contents (CollectionPage)"
+msgstr ""
+
+#: src/Settings.php:109
+msgid "Article"
+msgstr ""
+
+#: src/Settings.php:110
+msgid "Blog post (BlogPosting)"
+msgstr ""
+
+#: src/Settings.php:111
+msgid "News article (NewsArticle)"
+msgstr ""
