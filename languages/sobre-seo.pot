@@ -816,3 +816,8 @@ msgstr ""
 #: src/Settings.php:111
 msgid "News article (NewsArticle)"
 msgstr ""
+
+#. translators: %s: names of the content types, separated by commas
+#: src/Admin/SettingsPage.php
+msgid "Kept out of search engines and the sitemap automatically (internal documents or contents without a page of their own): %s."
+msgstr ""

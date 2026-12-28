@@ -15,6 +15,7 @@ final class Sitemaps {
 
 	public function __construct() {
 		add_filter('wp_sitemaps_posts_query_args', [$this, 'posts']);
+		add_filter('wp_sitemaps_post_types', [$this, 'post_types']);
 		add_filter('wp_sitemaps_add_provider', [$this, 'provider'], 10, 2);
 		add_filter('wp_sitemaps_taxonomies', [$this, 'taxonomies']);
 	}
@@ -23,6 +24,11 @@ final class Sitemaps {
 		$args['meta_query'] = [['key' => MetaBox::NOINDEX, 'compare' => 'NOT EXISTS']]; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 
 		return $args;
+	}
+
+	/** Internal documents and contents without a page of their own are not listed. */
+	public function post_types(array $types): array {
+		return array_diff_key($types, array_flip(Settings::excluded_post_types()));
 	}
 
 	public function provider($provider, string $name) {

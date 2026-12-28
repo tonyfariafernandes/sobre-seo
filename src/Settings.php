@@ -82,9 +82,33 @@ final class Settings {
 		self::$cache = null;
 	}
 
+	/**
+	 * Internal documents of compliance plugins: registered as public by some of them, they must never reach search
+	 * engines (Complianz Premium: processing agreements and data breach reports).
+	 */
+	const INTERNAL_POST_TYPES = ['cmplz-processing', 'cmplz-dataleak'];
+
+	/** Registered public post types kept out of search engines: internal documents, or no page of their own. */
+	public static function excluded_post_types(): array {
+		$excluded = [];
+		$internal = (array) apply_filters('sobre_seo_excluded_post_types', self::INTERNAL_POST_TYPES);
+		foreach (get_post_types(['public' => true]) as $type) {
+			if ($type !== 'attachment' && (in_array($type, $internal, true) || !is_post_type_viewable($type))) {
+				$excluded[] = $type;
+			}
+		}
+
+		return $excluded;
+	}
+
+	/** Public post types handled by the plugin: every public type, except attachments and the excluded ones. */
+	public static function public_post_types(): array {
+		return array_values(array_diff(get_post_types(['public' => true]), ['attachment'], self::excluded_post_types()));
+	}
+
 	/** Post types that get the SEO box: the selected ones, or every public post type. */
 	public static function post_types(): array {
-		$public = array_values(array_diff(get_post_types(['public' => true]), ['attachment']));
+		$public = self::public_post_types();
 		$selected = array_values(array_intersect((array) self::get('post_types'), $public));
 
 		return $selected ?: $public;
@@ -167,7 +191,7 @@ final class Settings {
 		$tab = (string) ($input['_tab'] ?? '');
 		// A known tab saves only its keys; a direct call (WP-CLI, code) may set any key
 		$keys = isset(self::TABS[$tab]) ? self::TABS[$tab] : array_keys(self::defaults());
-		$public = array_keys(get_post_types(['public' => true]));
+		$public = self::public_post_types();
 
 		foreach ($keys as $key) {
 			if (in_array($key, self::BOOLEANS, true)) {

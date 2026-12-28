@@ -807,3 +807,8 @@ msgstr "Article de blog (BlogPosting)"
 #: src/Settings.php:111
 msgid "News article (NewsArticle)"
 msgstr "Article d’actualité (NewsArticle)"
+
+#. translators: %s: names of the content types, separated by commas
+#: src/Admin/SettingsPage.php
+msgid "Kept out of search engines and the sitemap automatically (internal documents or contents without a page of their own): %s."
+msgstr "Écartés automatiquement des moteurs de recherche et du plan du site (documents internes ou contenus sans page à eux) : %s."

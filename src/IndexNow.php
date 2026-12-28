@@ -58,6 +58,10 @@ final class IndexNow {
 			return;
 		}
 
+		if (in_array($post->post_type, \Sobre\SEO\Settings::excluded_post_types(), true)) {
+			return;
+		}
+
 		$types = (array) \Sobre\SEO\Settings::get('indexnow_post_types');
 		if ($types && !in_array($post->post_type, $types, true)) {
 			return;

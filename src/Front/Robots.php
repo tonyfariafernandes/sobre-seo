@@ -24,6 +24,14 @@ final class Robots {
 
 		if (is_singular()) {
 			$id = get_queried_object_id();
+			// Internal documents (processing agreements, data breach reports...): never indexed, whatever their box says
+			if (in_array(get_post_type($id), Settings::excluded_post_types(), true)) {
+				$robots['noindex'] = true;
+				$robots['nofollow'] = true;
+				unset($robots['max-image-preview']);
+
+				return $robots;
+			}
 			if (get_post_meta($id, MetaBox::NOINDEX, true) === '1') {
 				$robots['noindex'] = true;
 				unset($robots['max-image-preview']);

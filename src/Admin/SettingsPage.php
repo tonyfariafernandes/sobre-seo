@@ -188,13 +188,20 @@ final class SettingsPage {
 	}
 
 	private function post_type_list(string $key, array $selected): void {
-		foreach (get_post_types(['public' => true], 'objects') as $type) {
-			if ($type->name === 'attachment') {
-				continue;
-			}
+		foreach (array_map('get_post_type_object', Settings::public_post_types()) as $type) {
 			?>
 			<label><input type="checkbox" name="<?php echo esc_attr(self::name($key, true)); ?>" value="<?php echo esc_attr($type->name); ?>" <?php checked(in_array($type->name, $selected, true)); ?>> <?php echo esc_html($type->labels->name); ?></label><br>
 			<?php
+		}
+		$this->excluded_note();
+	}
+
+	/** Public post types kept out of search engines automatically, said once under the lists of post types. */
+	private function excluded_note(): void {
+		$names = array_map(fn($type) => get_post_type_object($type)->labels->name, Settings::excluded_post_types());
+		if ($names) {
+			/* translators: %s: names of the content types, separated by commas */
+			echo '<p class="description">' . esc_html(sprintf(__('Kept out of search engines and the sitemap automatically (internal documents or contents without a page of their own): %s.', 'sobre-seo'), implode(', ', $names))) . '</p>';
 		}
 	}
 
@@ -346,11 +353,8 @@ final class SettingsPage {
 		<tr>
 			<th scope="row"><?php esc_html_e('Type of each content', 'sobre-seo'); ?></th>
 			<td>
-				<?php foreach (get_post_types(['public' => true], 'objects') as $type) : ?>
+				<?php foreach (array_map('get_post_type_object', Settings::public_post_types()) as $type) : ?>
 					<?php
-					if ($type->name === 'attachment') {
-						continue;
-					}
 					$current = $s['schema_post_types'][$type->name] ?? '';
 					?>
 					<p>
