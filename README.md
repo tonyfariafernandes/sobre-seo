@@ -68,6 +68,14 @@ Google no longer shows FAQ results since 7 May 2026. The FAQPage markup stays va
 
 English, French (`languages/`).
 
+## Changelog
+
+### 1.1.0
+* Compliance documents (Complianz: processing agreements, data leaks) and public post types without a page of their own are kept out of search engines, the sitemap and the settings (filter `sobre_seo_excluded_post_types`).
+
+### 1.0.0
+* First public version.
+
 ## License
 
 GPL-2.0-or-later.
