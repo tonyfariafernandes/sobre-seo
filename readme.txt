@@ -4,7 +4,7 @@ Tags: seo, meta description, open graph, schema, robots.txt
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,9 @@ No: Google no longer shows FAQ results since 7 May 2026. The FAQPage markup stay
 English, French.
 
 == Changelog ==
+
+= 1.1.0 =
+* Compliance documents (Complianz: processing agreements, data leaks) and public post types without a page of their own are kept out of search engines, the sitemap and the settings (filter `sobre_seo_excluded_post_types`).
 
 = 1.0.0 =
 * First public version.
