@@ -4,7 +4,7 @@ Tags: seo, meta description, open graph, schema, robots.txt
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,11 @@ No: Google no longer shows FAQ results since 7 May 2026. The FAQPage markup stay
 English, French.
 
 == Changelog ==
+
+= 1.2.0 =
+* The SEO settings of each content are registered post meta (`register_post_meta()`): the REST API reads, checks and saves them, for whoever can edit the content.
+* WordPress 7.2+: they are edited in an SEO panel of the post summary of the block editor (Entity Fields API), without any script. The Sobre SEO box stays for the classic editor and older versions of WordPress.
+* Same meta keys: existing values keep working, nothing to migrate.
 
 = 1.1.0 =
 * Compliance documents (Complianz: processing agreements, data leaks) and public post types without a page of their own are kept out of search engines, the sitemap and the settings (filter `sobre_seo_excluded_post_types`).
