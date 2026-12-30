@@ -4,7 +4,7 @@ Lightweight SEO for WordPress, nothing more. No script on the public site, no da
 
 | Feature | What it does |
 |---|---|
-| **Per content** | SEO title, meta description, structured data type (overrides the one of the post type), noindex and nofollow (choose the post types). From WordPress 7.2, in an SEO panel of the post summary of the block editor, made of the native fields of WordPress (Entity Fields API), without any script. In the classic editor and before 7.2, in the Sobre SEO box below the content, with the saved length under each field. |
+| **Per content** | SEO title, meta description, structured data type (overrides the one of the post type), noindex and nofollow (choose the post types). From WordPress 7.2, in a Sobre SEO panel of the post summary of the block editor, made of the native fields of WordPress (Entity Fields API), without any script. In the classic editor and before 7.2, in the Sobre SEO box below the content, with the saved length under each field. |
 | **Page title** | Custom title used as written; option to add the site name after the default title. |
 | **Sharing tags** | Open Graph (`og:title`, `og:description`, `og:url`, `og:image` with its size, `og:type` article or website, `og:locale`, `og:site_name`, article dates) and Twitter card. Sharing image: the featured image, otherwise the default image. |
 | **Structured data** | One JSON-LD block per page: `WebSite`, the publisher (`Organization`, `Person` or a local business with address, phone, opening hours in Google's format, coordinates and area served, plus public profiles), the author with the public profiles of their user profile (or the publisher itself on a one-person site), the main type of each content (`WebPage`, `AboutPage`, `ContactPage`, `CollectionPage`, `ProfilePage` (an author page, linked to the person and their public profiles), `Article`, `BlogPosting` or `NewsArticle`, set per post type and changeable in each content's SEO box), the breadcrumb trail (`BreadcrumbList`) and a `FAQPage` detected in the content (at least two Details blocks). The breadcrumb trail is off by default: turn it on only if the theme shows one. |
@@ -72,7 +72,7 @@ English, French (`languages/`).
 
 ### 1.2.0
 * The SEO settings of each content are registered post meta (`register_post_meta()`): the REST API reads, checks and saves them, for whoever can edit the content.
-* WordPress 7.2+: they are edited in an SEO panel of the post summary of the block editor (Entity Fields API), without any script. The Sobre SEO box stays for the classic editor and older versions of WordPress.
+* WordPress 7.2+: they are edited in a Sobre SEO panel of the post summary of the block editor (Entity Fields API), without any script. The Sobre SEO box stays for the classic editor and older versions of WordPress.
 * Same meta keys: existing values keep working, nothing to migrate.
 
 ### 1.1.0

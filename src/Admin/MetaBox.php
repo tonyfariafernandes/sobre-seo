@@ -170,7 +170,7 @@ final class MetaBox {
 		$regular = ['type' => 'regular', 'labelPosition' => 'top'];
 		$data->merge(['form' => ['fields' => [[
 			'id' => self::GROUP,
-			'label' => __('SEO', 'sobre-seo'),
+			'label' => __('Sobre SEO', 'sobre-seo'),
 			'layout' => ['type' => 'panel', 'summary' => 'meta.' . self::TITLE, 'showPlaceholderIfEmpty' => true],
 			'children' => [
 				['id' => 'meta.' . self::TITLE, 'layout' => $regular],

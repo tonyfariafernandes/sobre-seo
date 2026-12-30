@@ -42,7 +42,7 @@ msgstr ""
 msgid "https://adoptunsite.fr/"
 msgstr ""
 
-#: src/Admin/Columns.php:22 src/Admin/MetaBox.php:173
+#: src/Admin/Columns.php:22
 msgid "SEO"
 msgstr "SEO"
 
