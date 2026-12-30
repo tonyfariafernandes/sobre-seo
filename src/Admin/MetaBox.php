@@ -1,8 +1,10 @@
 <?php
 /**
- * SEO box on the edit screen of the selected post types, below the content (block editor: meta boxes area):
- * title, description, structured data type, noindex and nofollow. The sharing image is the featured image.
- * No script: the advice and the saved length are shown as text under each field.
+ * SEO settings of a content: title, description, structured data type, noindex and nofollow. The sharing image is
+ * the featured image.
+ *
+ * The meta are registered with WordPress (register_post_meta), so the REST API reads, checks and saves them.
+ * In the edit screen: a meta box below the content (block editor: meta boxes area).
  */
 
 namespace Sobre\SEO\Admin;
@@ -23,8 +25,59 @@ final class MetaBox {
 	const SCHEMA = '_sobre_seo_schema';
 
 	public function __construct() {
-		add_action('add_meta_boxes', [$this, 'add']);
-		add_action('save_post', [$this, 'save'], 10, 2);
+		// Late on init: the post types of other plugins are registered by then
+		add_action('init', [self::class, 'register_meta'], 20);
+
+		if (is_admin()) {
+			add_action('add_meta_boxes', [$this, 'add']);
+			add_action('save_post', [$this, 'save'], 10, 2);
+		}
+	}
+
+	/** Values allowed for the structured data type: '' = the default of the post type, 'none' = no schema. */
+	private static function schema_values(): array {
+		return array_merge(['', 'none'], array_values(array_filter(Settings::CONTENT_TYPES)));
+	}
+
+	public static function register_meta(): void {
+		$meta = [
+			self::TITLE => ['string', 'sanitize_text_field'],
+			self::DESCRIPTION => ['string', 'sanitize_textarea_field'],
+			self::NOINDEX => ['boolean', [self::class, 'sanitize_flag']],
+			self::NOFOLLOW => ['boolean', [self::class, 'sanitize_flag']],
+			self::SCHEMA => ['string', [self::class, 'sanitize_schema']],
+		];
+
+		foreach (Settings::post_types() as $type) {
+			foreach ($meta as $key => [$value_type, $sanitize]) {
+				$schema = ['context' => ['edit']];
+				if ($key === self::SCHEMA) {
+					$schema['enum'] = self::schema_values();
+				}
+				register_post_meta($type, $key, [
+					'type' => $value_type,
+					'single' => true,
+					'show_in_rest' => ['schema' => $schema],
+					'sanitize_callback' => $sanitize,
+					// Protected meta (leading underscore): whoever can edit the content can edit its SEO settings
+					'auth_callback' => function ($allowed, $meta_key, $post_id, $user_id) {
+						return user_can($user_id, 'edit_post', $post_id);
+					},
+				]);
+			}
+		}
+	}
+
+	/** Checkbox stored as '1', or '' when unchecked. */
+	public static function sanitize_flag($value): string {
+		return rest_sanitize_boolean($value) ? '1' : '';
+	}
+
+	/** A known structured data type, or '' (the default of the post type). */
+	public static function sanitize_schema($value): string {
+		$value = is_string($value) ? $value : '';
+
+		return in_array($value, self::schema_values(), true) ? $value : '';
 	}
 
 	public function add(): void {
@@ -97,6 +150,7 @@ final class MetaBox {
 			return;
 		}
 
+		// The registered sanitize callbacks run again when the meta are saved
 		$values = [
 			self::TITLE => sanitize_text_field(wp_unslash($_POST['sobre_seo_title'] ?? '')),
 			self::DESCRIPTION => sanitize_textarea_field(wp_unslash($_POST['sobre_seo_description'] ?? '')),

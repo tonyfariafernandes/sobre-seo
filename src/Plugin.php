@@ -48,8 +48,9 @@ final class Plugin {
 			if (self::other_seo_plugin()) {
 				return;
 			}
+			// The meta and fields of the SEO box: also for the REST API, which saves them from the block editor
+			new Admin\MetaBox();
 			if (is_admin()) {
-				new Admin\MetaBox();
 				new Admin\Columns();
 				new Admin\UserProfile();
 			}
