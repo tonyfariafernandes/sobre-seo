@@ -4,7 +4,8 @@
  * the featured image.
  *
  * The meta are registered with WordPress (register_post_meta), so the REST API reads, checks and saves them.
- * In the edit screen: a meta box below the content (block editor: meta boxes area).
+ * WordPress 7.2+: the block editor shows them in the post summary, declared in PHP (Entity Fields API, DataForm),
+ * without any script. Before 7.2, and in the classic editor, a meta box below the content.
  */
 
 namespace Sobre\SEO\Admin;
@@ -24,14 +25,31 @@ final class MetaBox {
 	const NOFOLLOW = '_sobre_seo_nofollow';
 	const SCHEMA = '_sobre_seo_schema';
 
+	/** Id of the group of fields in the post summary. */
+	const GROUP = 'sobre-seo';
+
 	public function __construct() {
 		// Late on init: the post types of other plugins are registered by then
 		add_action('init', [self::class, 'register_meta'], 20);
+
+		if (self::entity_fields()) {
+			add_action('wp_entity_fields_api_init', [self::class, 'register_fields']);
+			add_action('init', function () {
+				foreach (Settings::post_types() as $type) {
+					add_filter('get_entity_view_config_posttype_' . strtolower($type), [self::class, 'form']);
+				}
+			}, 20);
+		}
 
 		if (is_admin()) {
 			add_action('add_meta_boxes', [$this, 'add']);
 			add_action('save_post', [$this, 'save'], 10, 2);
 		}
+	}
+
+	/** WordPress 7.2+: fields of the block editor declared in PHP. */
+	private static function entity_fields(): bool {
+		return function_exists('wp_register_entity_fields');
 	}
 
 	/** Values allowed for the structured data type: '' = the default of the post type, 'none' = no schema. */
@@ -80,9 +98,97 @@ final class MetaBox {
 		return in_array($value, self::schema_values(), true) ? $value : '';
 	}
 
-	public function add(): void {
+	/** The fields of the post summary, one set per post type (the default schema depends on it). */
+	public static function register_fields(): void {
+		$labels = Settings::content_type_labels();
 		foreach (Settings::post_types() as $type) {
-			add_meta_box('sobre-seo', __('Sobre SEO', 'sobre-seo'), [$this, 'render'], $type, 'normal', 'high');
+			$default = (string) (((array) Settings::get('schema_post_types'))[$type] ?? '');
+			$elements = [
+				/* translators: %s: type set for the post type */
+				['value' => '', 'label' => sprintf(__('Default: %s', 'sobre-seo'), $labels[$default] ?? $labels[''])],
+				['value' => 'none', 'label' => $labels['']],
+			];
+			foreach (array_filter(Settings::CONTENT_TYPES) as $value) {
+				$elements[] = ['value' => $value, 'label' => $labels[$value]];
+			}
+
+			wp_register_entity_fields('sobre-seo', 'postType', $type, [
+				[
+					'id' => 'meta.' . self::TITLE,
+					'type' => 'text',
+					'label' => __('SEO title', 'sobre-seo'),
+					'placeholder' => __('Default title', 'sobre-seo'),
+					'description' => self::length_hint('', 50, 60),
+					'enableSorting' => false,
+					'filterBy' => false,
+				],
+				[
+					'id' => 'meta.' . self::DESCRIPTION,
+					'type' => 'text',
+					'label' => __('Meta description', 'sobre-seo'),
+					'description' => self::length_hint('', 120, 155) . ' ' . __('Empty: the excerpt, or the beginning of the content.', 'sobre-seo'),
+					'Edit' => ['control' => 'textarea', 'rows' => 4],
+					'enableSorting' => false,
+					'filterBy' => false,
+				],
+				[
+					'id' => 'meta.' . self::SCHEMA,
+					'type' => 'text',
+					'label' => __('Structured data', 'sobre-seo'),
+					'Edit' => 'select',
+					'elements' => $elements,
+					'enableSorting' => false,
+					'filterBy' => false,
+				] + (Settings::get('schema') ? [] : ['description' => __('Structured data is disabled in the settings.', 'sobre-seo')]),
+				[
+					'id' => 'meta.' . self::NOINDEX,
+					'type' => 'boolean',
+					'label' => __('Hide from search engines (noindex)', 'sobre-seo'),
+					'enableSorting' => false,
+					'filterBy' => false,
+				],
+				[
+					'id' => 'meta.' . self::NOFOLLOW,
+					'type' => 'boolean',
+					'label' => __('Do not follow its links (nofollow)', 'sobre-seo'),
+					'enableSorting' => false,
+					'filterBy' => false,
+				],
+			]);
+		}
+	}
+
+	/**
+	 * The SEO group of the post summary, after the other fields (merged, so core and other plugins keep theirs): a
+	 * panel showing the SEO title, whose native popover holds the five fields.
+	 */
+	public static function form($data) {
+		if (!is_object($data) || !method_exists($data, 'merge')) {
+			return $data;
+		}
+
+		$regular = ['type' => 'regular', 'labelPosition' => 'top'];
+		$data->merge(['form' => ['fields' => [[
+			'id' => self::GROUP,
+			'label' => __('SEO', 'sobre-seo'),
+			'layout' => ['type' => 'panel', 'summary' => 'meta.' . self::TITLE, 'showPlaceholderIfEmpty' => true],
+			'children' => [
+				['id' => 'meta.' . self::TITLE, 'layout' => $regular],
+				['id' => 'meta.' . self::DESCRIPTION, 'layout' => $regular],
+				['id' => 'meta.' . self::SCHEMA, 'layout' => $regular],
+				'meta.' . self::NOINDEX,
+				'meta.' . self::NOFOLLOW,
+			],
+		]]]], 1);
+
+		return $data;
+	}
+
+	public function add(): void {
+		// WordPress 7.2+: the box is for the classic editor only, the block editor shows the fields of the summary
+		$args = self::entity_fields() ? ['__back_compat_meta_box' => true] : null;
+		foreach (Settings::post_types() as $type) {
+			add_meta_box('sobre-seo', __('Sobre SEO', 'sobre-seo'), [$this, 'render'], $type, 'normal', 'high', $args);
 		}
 	}
 
