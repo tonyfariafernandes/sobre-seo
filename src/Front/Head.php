@@ -55,9 +55,14 @@ final class Head {
 		return $parts;
 	}
 
-	/** Plain text cut to $max characters on a word boundary. */
+	/**
+	 * Plain text cut to $max characters on a word boundary. E-mail addresses are left out, with the word that introduces
+	 * them ("à", "at", ":"): the tags of <head> are read by the robots that collect addresses.
+	 */
 	public static function excerpt(string $text, int $max = 155): string {
-		$text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags(strip_shortcodes($text)), ENT_QUOTES, 'UTF-8')));
+		$text = html_entity_decode(wp_strip_all_tags(strip_shortcodes($text)), ENT_QUOTES, 'UTF-8');
+		$text = preg_replace('/(?:\s+(?:à|a|at|to|:))?\s*[\p{L}0-9._%+-]+@[\p{L}0-9-]+(?:\.[\p{L}0-9-]+)*\.\p{L}{2,}/u', '', $text);
+		$text = trim(preg_replace(['/[(\[<]\s*[)\]>]/u', '/\s+/u', '/\s+([,.;:!?)])/u'], ['', ' ', '$1'], $text));
 		if (mb_strlen($text) <= $max) {
 			return $text;
 		}
