@@ -3,7 +3,7 @@
  * Plugin Name:       Sobre SEO
  * Plugin URI:        https://github.com/tonyfariafernandes/sobre-seo
  * Description:       Lightweight SEO, nothing more: title, description and robots per content, sharing tags, home page, basic structured data, archives and search out of the index, virtual robots.txt, head clean-up and IndexNow.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Tony Faria-Fernandes
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') || exit;
 
-define('SOBRE_SEO_VERSION', '1.2.0');
+define('SOBRE_SEO_VERSION', '1.2.1');
 define('SOBRE_SEO_FILE', __FILE__);
 define('SOBRE_SEO_DIR', __DIR__);
 

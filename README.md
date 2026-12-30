@@ -70,6 +70,9 @@ English, French (`languages/`).
 
 ## Changelog
 
+### 1.2.1
+* The automatic description (meta description, Open Graph, structured data) leaves out e-mail addresses and the word that introduces them: the tags of the head are read by the robots that collect addresses.
+
 ### 1.2.0
 * The SEO settings of each content are registered post meta (`register_post_meta()`): the REST API reads, checks and saves them, for whoever can edit the content.
 * WordPress 7.2+: they are edited in a Sobre SEO panel of the post summary of the block editor (Entity Fields API), without any script. The Sobre SEO box stays for the classic editor and older versions of WordPress.

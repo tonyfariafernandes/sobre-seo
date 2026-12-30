@@ -4,7 +4,7 @@ Tags: seo, meta description, open graph, schema, robots.txt
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,9 @@ No: Google no longer shows FAQ results since 7 May 2026. The FAQPage markup stay
 English, French.
 
 == Changelog ==
+
+= 1.2.1 =
+* The automatic description (meta description, Open Graph, structured data) leaves out e-mail addresses and the word that introduces them: the tags of the head are read by the robots that collect addresses.
 
 = 1.2.0 =
 * The SEO settings of each content are registered post meta (`register_post_meta()`): the REST API reads, checks and saves them, for whoever can edit the content.
