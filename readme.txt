@@ -12,46 +12,29 @@ Lightweight SEO, nothing more: title, description and robots per content, sharin
 
 == Description ==
 
-Lightweight SEO for WordPress, nothing more. No script on the public site, no dashboard to learn: native settings in Settings > Sobre SEO, in five tabs (Content, Structured data, Indexing, Clean-up, robots.txt).
+Lightweight SEO for WordPress, nothing more. No script on the public site, no dashboard to learn: native settings in Settings > Sobre SEO, in five tabs.
 
-* **Per content**: SEO title, meta description, structured data type (overrides the one of the post type), noindex and nofollow (choose the post types). From WordPress 7.2, in a Sobre SEO panel of the post summary of the block editor, made of the native fields of WordPress (Entity Fields API), without any script. In the classic editor and before 7.2, in the Sobre SEO box below the content, with the saved length under each field.
-* **Page title**: custom title used as written; option to add the site name after the default title.
-* **Sharing tags**: Open Graph (`og:title`, `og:description`, `og:url`, `og:image` with its size, `og:type` article or website, `og:locale`, `og:site_name`, article dates) and Twitter card. Sharing image: the featured image, otherwise the default image.
-* **Structured data**: one JSON-LD block per page: `WebSite`, the publisher (`Organization`, `Person` or a local business with address, phone, opening hours in Google's format, coordinates and area served, plus public profiles), the author with the public profiles of their user profile (or the publisher itself on a one-person site), the main type of each content (`WebPage`, `AboutPage`, `ContactPage`, `CollectionPage`, `ProfilePage` (an author page, linked to the person and their public profiles), `Article`, `BlogPosting` or `NewsArticle`, set per post type and changeable in each content's SEO box), the breadcrumb trail (`BreadcrumbList`) and a `FAQPage` detected in the content (at least two Details blocks). The breadcrumb trail is off by default: turn it on only if the theme shows one.
-* **Indexing**: `noindex, follow` on search results (default on), date archives (default on) and, if you want, author, category and tag archives and each custom taxonomy, listed one by one with an example address from the site. Attachment pages redirected to their content or file. The WordPress sitemap follows the same settings: noindex contents and hidden archives are left out of it. Internal documents of compliance plugins (Complianz Premium processing agreements and data breach reports) and public content types without a page of their own are always kept out: `noindex, nofollow`, no sitemap, no IndexNow, no SEO box.
-* **robots.txt**: your rules served by WordPress through the `robots_txt` filter, no file written; sitemap line added if missing; warns when the rules served keep Googlebot, Bingbot or the AI assistants' robots (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot) out of the site. A real `robots.txt` at the public root (WordPress folder, or `web/` for Bedrock) is served first by the web server: the settings page shows its path and says it takes precedence.
-* **Clean-up**: WordPress version, RSD, WLW, shortlink, REST API and oEmbed discovery links, previous/next links; feed links and emoji scripts as separate settings.
-* **IndexNow**: published or updated public content sent to Bing and the other IndexNow engines (not Google), production only, noindex content skipped. Stays silent when Sobre Utilities sends.
-* **Site verification**: paste the verification meta tags given by Google Search Console, Bing Webmaster Tools, Yandex, Pinterest or Facebook, for sites not verified through DNS. Only the codes of these known tags are kept, and the plugin writes the tags again itself on the home page: nothing pasted is output as is.
-* **SEO column**: title and description length and noindex in content lists.
+* **Per content**: SEO title, meta description, structured data type, noindex and nofollow. From WordPress 7.2, in a Sobre SEO panel of the post summary made of the native fields of WordPress (Entity Fields API); in the classic editor and before 7.2, in a box below the content.
+* **Sharing tags**: Open Graph and Twitter card, with the featured image or a default image.
+* **Structured data**: one JSON-LD block per page: the site, the publisher (organization, person or local business with address and opening hours), the author, the main type of each content (WebPage, Article, BlogPosting…), the breadcrumb trail if the theme shows one, and a FAQ detected in the content.
+* **Indexing**: noindex on search results, date archives and the archives you choose; attachment pages redirected; the WordPress sitemap follows the same settings.
+* **robots.txt**: your rules served by WordPress, no file written, with a warning when they keep Google, Bing or the AI assistants' robots out of the site.
+* **Clean-up** of the head of the pages (version, RSD, shortlink, emoji scripts…), **site verification** tags (Google, Bing…), an **SEO column** in the content lists, and **IndexNow** (off by default).
+* **Recommendations**: a dozen WordPress settings worth checking, each marked done or to do, read from the options without any scan.
+* **Import** the SEO data of each content from Yoast SEO or Rank Math, and **export or import** the settings between sites (JSON file).
 
-= Recommendations =
+When another SEO plugin is active (Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework, Slim SEO), Sobre SEO writes no tags: only the clean-up, the attachment redirect and IndexNow keep working.
 
-A column next to the settings lists a dozen WordPress settings worth checking on any site (search engines allowed, HTTPS, readable permalinks, site icon, tagline, pings, comments, default category, example contents, default sharing image), each marked done or to do, with a link to the right screen. They are checked by reading options, without any request or scan of the contents. Two more points are shown as advice only (Google Search Console and Bing, alternative text of images).
+The full documentation is in the README of the development repository: https://github.com/tonyfariafernandes/sobre-seo
 
-= Site hidden from search engines =
+== External services ==
 
-When Settings > Reading asks search engines not to index the site, a warning is shown on every admin screen to administrators, with a link to change it. Same when the home page or the posts page is set to noindex in its SEO settings.
+Sobre SEO connects to one external service, IndexNow, and only when its IndexNow setting is enabled (it is off by default).
 
-= Home page =
-
-A static home page uses its own SEO settings. A home page listing the latest posts keeps the WordPress title (site name and tagline) and uses the tagline as description.
-
-= Import from Yoast SEO or Rank Math =
-
-At the bottom of the Content tab, when data from Yoast SEO or Rank Math is found in the database (even with the plugin deactivated), a button imports the SEO title, meta description, noindex, nofollow and structured data type of each content. Title variables (title, site name, separator, excerpt, category) are replaced by their text; a title or description with another variable is skipped and the default applies. The other plugin's data is only read, and fields already set in Sobre SEO are kept. Large sites are imported in several clicks (about 15 seconds of work each), without any script. General settings are not imported.
-
-= Export and import the settings =
-
-At the bottom of the Content tab: download the settings of the five tabs as a JSON file, and import them on another site from the file or by pasting its content. Useful to copy the settings of a staging site, or to start a new site from another one. The file is read in memory and never kept on the server, and every value goes through the same checks as the settings form; post types and taxonomies missing on the new site are left out. Not in the file: the SEO data of each content (it travels with the contents) and the IndexNow key (each site has its own). After an import, a notice lists the settings that still point to the other site (default image, logo).
-
-= Other SEO plugins =
-
-When Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework or Slim SEO is active, Sobre SEO writes no title, description, robots, sharing tags, structured data or robots.txt (a notice says so). Only the clean-up, the attachment redirect and IndexNow keep working.
-
-= External service =
-
-The IndexNow setting, when enabled, sends the URL of each published or updated public content, the site host name and the site's IndexNow key to https://api.indexnow.org (IndexNow terms: https://www.indexnow.org/terms). Nothing is sent while the setting is off, or on sites that are not in production.
+* **IndexNow** (https://www.indexnow.org/): an open protocol shared by several search engines (Bing and others, not Google), to tell them that a page of the site was published or updated.
+* **What is sent, and when**: each time public content of a chosen post type is published or updated, its address, the host name of the site, the IndexNow key of the site and the address of its key file are sent to https://api.indexnow.org/indexnow. No content, no personal data, nothing about the visitors. Content set to noindex is not sent.
+* Nothing is sent while the setting is off, on sites that are not in production, or when the IndexNow module of Sobre Utilities sends instead.
+* IndexNow terms: https://www.indexnow.org/terms
 
 == Installation ==
 
