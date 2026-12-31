@@ -1,6 +1,6 @@
 <?php
 /**
- * "SEO" column in the content lists: length of the SEO title and description, and noindex. Plain text, no script.
+ * "Sobre SEO" column in the content lists: length of the SEO title and description, and noindex. Plain text, no script.
  */
 
 namespace Sobre\SEO\Admin;
@@ -22,7 +22,7 @@ final class Columns {
 	}
 
 	public function add(array $columns): array {
-		$columns['sobre_seo'] = __('SEO', 'sobre-seo');
+		$columns['sobre_seo'] = __('Sobre SEO', 'sobre-seo');
 
 		return $columns;
 	}
