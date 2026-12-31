@@ -12,10 +12,13 @@ defined('ABSPATH') || exit;
 final class Columns {
 
 	public function __construct() {
-		foreach (Settings::post_types() as $type) {
-			add_filter('manage_' . $type . '_posts_columns', [$this, 'add']);
-			add_action('manage_' . $type . '_posts_custom_column', [$this, 'render'], 10, 2);
-		}
+		// Late on init: the post types of other plugins are registered by then
+		add_action('init', function () {
+			foreach (Settings::post_types() as $type) {
+				add_filter('manage_' . $type . '_posts_columns', [$this, 'add']);
+				add_action('manage_' . $type . '_posts_custom_column', [$this, 'render'], 10, 2);
+			}
+		}, 20);
 	}
 
 	public function add(array $columns): array {
