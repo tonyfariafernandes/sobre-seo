@@ -70,6 +70,9 @@ English, French (`languages/`).
 
 ## Changelog
 
+### 1.2.3
+* The column of the content lists is now named "Sobre SEO", like the panel of the editor, to tell it from the columns of other plugins.
+
 ### 1.2.2
 * Fixed: the SEO column of the content lists now also shows for the post types of other plugins and of the theme, not only for posts and pages.
 

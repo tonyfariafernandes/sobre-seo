@@ -4,7 +4,7 @@ Tags: seo, meta description, open graph, schema, robots.txt
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ No: Google no longer shows FAQ results since 7 May 2026. The FAQPage markup stay
 English, French.
 
 == Changelog ==
+
+= 1.2.3 =
+* The column of the content lists is now named "Sobre SEO", like the panel of the editor, to tell it from the columns of other plugins.
 
 = 1.2.2 =
 * Fixed: the SEO column of the content lists now also shows for the post types of other plugins and of the theme, not only for posts and pages.
