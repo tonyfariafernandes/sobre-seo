@@ -70,6 +70,9 @@ English, French (`languages/`).
 
 ## Changelog
 
+### 1.2.2
+* Fixed: the SEO column of the content lists now also shows for the post types of other plugins and of the theme, not only for posts and pages.
+
 ### 1.2.1
 * The automatic description (meta description, Open Graph, structured data) leaves out e-mail addresses and the word that introduces them: the tags of the head are read by the robots that collect addresses.
 
